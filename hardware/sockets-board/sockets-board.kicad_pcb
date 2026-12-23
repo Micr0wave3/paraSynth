@@ -1515,7 +1515,7 @@
 			(uuid "cec8e794-28c6-4589-a9b6-df33556bfe21")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Audio.3dshapes/Jack_6.35mm_Neutrik_NRJ4HF_Horizontal.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Jack_6.35mm_Neutrik_NRJ4HF.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8581,7 +8581,7 @@
 			(uuid "df9aeede-6a61-4a0c-8fbf-1b676071afb6")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Audio.3dshapes/Jack_6.35mm_Neutrik_NRJ6HF_Horizontal.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Jack_6.35mm_Neutrik_NRJ6HF.step"
 			(offset
 				(xyz 0 0 0)
 			)

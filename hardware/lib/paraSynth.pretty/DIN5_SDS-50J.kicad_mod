@@ -199,4 +199,15 @@
 		(uuid "b84db1d5-9f94-46cd-9151-2ff7b3005078")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/DIN5_CUI_SDS-50J.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

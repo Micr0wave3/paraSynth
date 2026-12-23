@@ -240,7 +240,7 @@
 		(uuid "12de2f26-ab8a-43c6-b834-5c872f264f7d")
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Connector_Audio.3dshapes/Jack_6.35mm_Neutrik_NRJ4HF_Horizontal.step"
+	(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Jack_6.35mm_Neutrik_NRJ4HF.step"
 		(offset
 			(xyz 0 0 0)
 		)

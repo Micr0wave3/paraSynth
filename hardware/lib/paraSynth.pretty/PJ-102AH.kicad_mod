@@ -271,7 +271,7 @@
 		(uuid "bf386bd4-c71c-4db7-813e-9cbaf878315d")
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Connector_BarrelJack.3dshapes/BarrelJack_CUI_PJ-102AH_Horizontal.step"
+	(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/BarrelJack_CUI_PJ-102AH.step"
 		(offset
 			(xyz 0 0 0)
 		)

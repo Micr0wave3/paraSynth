@@ -3781,7 +3781,7 @@
 			(uuid "0b990d0f-f801-41af-be55-53840836febd")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Rotary_Encoder.3dshapes/RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/RotaryEncoder_Alps_EC11E_H20.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6185,7 +6185,7 @@
 			(uuid "8a535770-cfd8-4f64-8b58-8b1f199cbe4b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Rotary_Encoder.3dshapes/RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/RotaryEncoder_Alps_EC11E_H20.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6645,7 +6645,7 @@
 			(uuid "2aa5c220-988c-4c3e-ad4f-cfdee2e8f049")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Rotary_Encoder.3dshapes/RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/RotaryEncoder_Alps_EC11E_H20.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8587,7 +8587,7 @@
 			(uuid "1230cba4-6ffb-439f-8243-1091e98b63cb")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Rotary_Encoder.3dshapes/RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/RotaryEncoder_Alps_EC11E_H20.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10385,7 +10385,7 @@
 			(uuid "5307c03e-dc36-4fcb-97fe-05c042d4e8da")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Rotary_Encoder.3dshapes/RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/RotaryEncoder_Alps_EC11E_H20.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10997,6 +10997,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Screen_MSP2807.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "paraSynth:EC11E_Switch_TightCourtyard"
 		(layer "F.Cu")
@@ -11446,7 +11457,7 @@
 			(uuid "79b37603-efc5-47d9-ad5e-a92a18a09daa")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Rotary_Encoder.3dshapes/RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/RotaryEncoder_Alps_EC11E_H20.step"
 			(offset
 				(xyz 0 0 0)
 			)

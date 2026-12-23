@@ -634,6 +634,17 @@
 			(uuid "da3a06ee-83bc-49f0-80cf-0d8b578bc73e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/DIN5_CUI_SDS-50J.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
 		(layer "F.Cu")
@@ -1388,7 +1399,7 @@
 			(uuid "182dd589-0591-449a-bbf2-58e037201386")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/HTSOP-8-1EP_3.9x4.9mm_Pitch1.27mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/HTSOP-8-1EP_3.9x4.9mm_P1.27mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4100,6 +4111,17 @@
 			(uuid "e36bbd7e-9318-466f-9159-70a4aa4aa6ae")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/DIN5_CUI_SDS-50J.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_1206_3216Metric"
 		(layer "F.Cu")
@@ -7232,6 +7254,17 @@
 			(uuid "fdfda10f-b1f9-4117-b265-058390b5deaa")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/DIN5_CUI_SDS-50J.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
 		(layer "F.Cu")
@@ -7984,7 +8017,7 @@
 			(uuid "f9505e07-60e7-4931-af0c-31b91f1d45a0")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/HTSOP-8-1EP_3.9x4.9mm_Pitch1.27mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/HTSOP-8-1EP_3.9x4.9mm_P1.27mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14361,7 +14394,7 @@
 			(uuid "9b8438f6-ac48-4c30-9ec4-c382a92951aa")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_BarrelJack.3dshapes/BarrelJack_CUI_PJ-102AH_Horizontal.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/BarrelJack_CUI_PJ-102AH.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14522,7 +14555,7 @@
 			(uuid "da0c9dbe-5cd3-49a9-80d6-813486561783")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_2920_7451Metric.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Fuse_2920.step"
 			(offset
 				(xyz 0 0 0)
 			)

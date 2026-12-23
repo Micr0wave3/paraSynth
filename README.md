@@ -22,7 +22,7 @@ Computer renders; no real unit exists yet.
 
 ### Boards
 
-A few parts have no 3D model, so their pads show bare.
+Some 3D models are simplified shapes, made by `hardware/lib/models.py` for parts KiCad has no model for.
 
 | | | |
 |---|---|---|

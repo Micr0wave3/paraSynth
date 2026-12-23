@@ -5915,7 +5915,7 @@
 			(uuid "1a6a8d0f-9d13-43dd-a427-eb0cad340cba")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Audio.3dshapes/Jack_6.35mm_Neutrik_NRJ6HF_Horizontal.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Jack_6.35mm_Neutrik_NRJ6HF.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14787,7 +14787,7 @@
 			(uuid "bd0a974b-1388-4954-9aa3-34faa1f0de90")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Oscillator.3dshapes/Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Oscillator_ASE_3.2x2.5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -31614,7 +31614,7 @@
 			(uuid "57d76f64-7d0b-4134-a6a9-43f0f52255c1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Audio.3dshapes/Jack_6.35mm_Neutrik_NRJ6HF_Horizontal.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Jack_6.35mm_Neutrik_NRJ6HF.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -36746,7 +36746,7 @@
 			(uuid "90a085d4-bc24-4eef-a33b-b8a671f4c519")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Audio.3dshapes/Jack_6.35mm_Neutrik_NRJ4HF_Horizontal.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Jack_6.35mm_Neutrik_NRJ4HF.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -38534,7 +38534,7 @@
 			(uuid "c476fbfe-af62-46c6-b6a2-13ff9acb34f5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Audio.3dshapes/Jack_6.35mm_Neutrik_NRJ6HF_Horizontal.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Jack_6.35mm_Neutrik_NRJ6HF.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -41902,7 +41902,7 @@
 			(uuid "501abd8c-573b-4c6a-b250-83e215ed7105")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Audio.3dshapes/Jack_6.35mm_Neutrik_NRJ4HF_Horizontal.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Jack_6.35mm_Neutrik_NRJ4HF.step"
 			(offset
 				(xyz 0 0 0)
 			)

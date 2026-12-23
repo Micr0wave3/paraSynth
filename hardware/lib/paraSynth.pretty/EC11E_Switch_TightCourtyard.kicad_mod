@@ -425,7 +425,7 @@
 		(uuid "9a761863-79bc-441d-9b85-fe55143e1780")
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Rotary_Encoder.3dshapes/RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm.step"
+	(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/RotaryEncoder_Alps_EC11E_H20.step"
 		(offset
 			(xyz 0 0 0)
 		)

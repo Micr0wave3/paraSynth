@@ -31225,7 +31225,7 @@
 			(uuid "a19841bd-7238-478b-8672-17a88b1a6d6b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/QFN-80_10x10mm_P0.4mm.step"
 			(offset
 				(xyz 0 0 0)
 			)

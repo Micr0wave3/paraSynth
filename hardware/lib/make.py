@@ -1,4 +1,4 @@
-"""python make.py <board> [all|sch|place|route|drc|fab] [seconds per placement]   (run with KiCad's Python)"""
+"""python make.py <board> [all|sch|place|route|drc|fab|render] [seconds per placement]   (run with KiCad's Python)"""
 import glob, json, os, re, shutil, subprocess, sys
 from load import *
 LIB = os.path.dirname(os.path.abspath(__file__))
@@ -76,7 +76,9 @@ if "drc" in todo:
         sys.exit(f"{NAME}: board rule check not clean")
 if "fab" in todo:
     tool("fab")
-    for side in ("top", "bottom"):
-        subprocess.run([CLI, "pcb", "render", "--side", side, "-w", "1600", "-h", "1300", "-o", at(f"render-{side}.png"), at(NAME + ".kicad_pcb")], capture_output=True)
     subprocess.run([CLI, "sch", "export", "pdf", "-o", at(NAME + "-schematic.pdf"), at(NAME + ".kicad_sch")], capture_output=True)
+if "fab" in todo or "render" in todo:
+    tool("models")
+    for side in ("top", "bottom"):
+        subprocess.run([CLI, "pcb", "render", "--side", side, "--zoom", "0.84", "-w", "1600", "-h", "1300", "-o", at(f"render-{side}.png"), at(NAME + ".kicad_pcb")], capture_output=True)
 print(f"{NAME}: done ({what})")

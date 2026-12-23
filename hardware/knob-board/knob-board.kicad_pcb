@@ -559,7 +559,7 @@
 			(uuid "3e409789-97d9-4b0d-892b-d7f9ade5fa57")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Alps_RK09K_Single_Vertical.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Potentiometer_Alps_RK09K_D20.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -882,7 +882,7 @@
 			(uuid "aadbb1f6-6aa3-4ce7-9b83-ae233ad3e781")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Alps_RK09K_Single_Vertical.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Potentiometer_Alps_RK09K_D20.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1563,7 +1563,7 @@
 			(uuid "467af87b-f13a-4622-9708-21548f9d9aa4")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Alps_RK09K_Single_Vertical.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Potentiometer_Alps_RK09K_D20.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3029,7 +3029,7 @@
 			(uuid "96a80b62-7f60-4706-879b-50ee6ccce2f3")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Alps_RK09K_Single_Vertical.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Potentiometer_Alps_RK09K_D20.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3992,7 +3992,7 @@
 			(uuid "be095981-15be-4f36-bafb-b8c4548e3215")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Alps_RK09K_Single_Vertical.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Potentiometer_Alps_RK09K_D20.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5777,7 +5777,7 @@
 			(uuid "48be093d-7508-48df-a308-4e5102cd1ff1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Alps_RK09K_Single_Vertical.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Potentiometer_Alps_RK09K_D20.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6382,7 +6382,7 @@
 			(uuid "76b0f86a-de5d-436d-8e6b-8241a57f7cfd")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Alps_RK09K_Single_Vertical.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Potentiometer_Alps_RK09K_D20.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7027,7 +7027,7 @@
 			(uuid "011afa6a-a8f3-4750-a567-ff8feffc91d7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Alps_RK09K_Single_Vertical.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Potentiometer_Alps_RK09K_D20.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7350,7 +7350,7 @@
 			(uuid "1a4f1652-09ce-428b-97b0-f200345519fb")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Alps_RK09K_Single_Vertical.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Potentiometer_Alps_RK09K_D20.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7852,7 +7852,7 @@
 			(uuid "530dd942-7112-4753-83f5-a3c3a477e018")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Alps_RK09K_Single_Vertical.step"
+		(model "${KIPRJMOD}/../lib/paraSynth.3dshapes/Potentiometer_Alps_RK09K_D20.step"
 			(offset
 				(xyz 0 0 0)
 			)
