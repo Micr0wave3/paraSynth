@@ -5,8 +5,7 @@
 void engine_init(engine_t *e, float rate) {
     memset(e, 0, sizeof *e);
     e->rate = rate;
-    e->noise = 1;
-    for (int v = 0; v < VOICES; v++) e->cal[v] = cv_nominal;
+    for (int v = 0; v < VOICES; v++) { e->cal[v] = cv_nominal; e->v[v].noise = 1 + 0x3C6EF35Fu * (uint32_t)v; }
     for (int t = 0; t < TRACKS; t++)
         for (int p = 0; p < P_COUNT; p++) e->set[t][p] = e->now[t][p] = p < P_KNOBS ? param_default(p) / 65535.0f : 0;
 }
@@ -76,70 +75,76 @@ static void levels(const float *p, float amp, cv_t *cv) {
 
 static float semitones(float n) { return exp2f(n * (1 / 12.0f)); }
 
-void engine_block(engine_t *e, const float in[SOUND_IN][BLOCK], float out[SOUND_OUT][BLOCK], cv_t cv[VOICES]) {
+void engine_prepare(engine_t *e) {
     const float dt = BLOCK / e->rate;
-    float wobble[TRACKS][2];
-    memset(out, 0, sizeof(float) * SOUND_OUT * BLOCK);
     for (int t = 0; t < TRACKS; t++) {
         for (int p = 0; p < P_KNOBS; p++) e->now[t][p] += (e->set[t][p] - e->now[t][p]) * 0.03f;
-        for (int i = 0; i < 2; i++) wobble[t][i] = lfo_run(&e->lfo[t][i], param_lfo_hz(e->now[t][i ? P_LFO2_RATE : P_LFO1_RATE]), dt);
+        for (int i = 0; i < 2; i++) e->wobble[t][i] = lfo_run(&e->lfo[t][i], param_lfo_hz(e->now[t][i ? P_LFO2_RATE : P_LFO1_RATE]), dt);
     }
-    for (int n = 0; n < VOICES; n++) {
-        voice_t *v = &e->v[n];
-        const float *p = e->now[v->track];
-        float env[3];
-        cv_silent(&cv[n]);
-        for (int i = 0; i < 3; i++) {
-            const float *k = p + P_E1_A + 4 * i;
-            env_set_t s = {param_time(k[0]), param_time(k[1]), k[2], param_time(k[3])};
-            env[i] = env_run(&v->env[i], &s, dt);
-        }
-        cv[n].sw = cv_switches((int)p[P_F2_MODE], (int)p[P_ROUTING] == ROUTE_SERIES);
-        if (v->env[0].stage == ENV_IDLE) {
-            if (v->testing) cv[n] = v->test;
-            continue;
-        }
+}
 
-        /* control voltages */
-        if (p[P_GLIDE] < 0.01f) v->pitch = v->target;
-        else v->pitch += (v->target - v->pitch) * (1 - expf(-4.6f * dt / param_time(0.8f * p[P_GLIDE])));
-        float key = (v->pitch - 60) / 12, sweep = 3 * p[P_LFO2_DEPTH] * p[P_LFO2_DEPTH] * wobble[v->track][1];
-        cv[n].dac[CV_F1_CUTOFF] = cv_f1_cutoff(&e->cal[n], param_cutoff(p[P_F1_CUTOFF]) + 8 * param_centre(p[P_F1_ENV]) * env[1] + key * p[P_F1_KEY] + sweep);
-        cv[n].dac[CV_F2_CUTOFF] = cv_f2_cutoff(&e->cal[n], param_cutoff(p[P_F2_CUTOFF]) + 8 * param_centre(p[P_F2_ENV]) * env[2] + key * p[P_F2_KEY] + sweep);
-        cv[n].dac[CV_F1_RESO] = cv_f1_reso(p[P_F1_RESO]);
-        cv[n].dac[CV_F2_RESO] = cv_f2_reso(p[P_F2_RESO]);
-        levels(p, env[0] * v->velocity, &cv[n]);
-        if (v->testing) cv[n] = v->test;
+void engine_voice(engine_t *e, int n, const float in[SOUND_IN][BLOCK], float out[2][BLOCK], cv_t *cv) {
+    const float dt = BLOCK / e->rate;
+    voice_t *v = &e->v[n];
+    const float *p = e->now[v->track];
+    float env[3];
+    cv_silent(cv);
+    memset(out, 0, sizeof(float) * 2 * BLOCK);
+    for (int i = 0; i < 3; i++) {
+        const float *k = p + P_E1_A + 4 * i;
+        env_set_t s = {param_time(k[0]), param_time(k[1]), k[2], param_time(k[3])};
+        env[i] = env_run(&v->env[i], &s, dt);
+    }
+    cv->sw = cv_switches((int)p[P_F2_MODE], (int)p[P_ROUTING] == ROUTE_SERIES);
+    if (v->env[0].stage == ENV_IDLE) {
+        if (v->testing) *cv = v->test;
+        return;
+    }
 
-        /* sound: the two sides are the same patch detuned apart, one for each filter */
-        float base = v->pitch + e->bend[v->track] + p[P_LFO1_DEPTH] * p[P_LFO1_DEPTH] * wobble[v->track][0] - 69;
-        float ring = param_centre(p[P_RING_SYNC]), noise = param_centre(p[P_NOISE_EXT]);
-        float sync = ring > 0 ? ring : 0, ext = noise > 0 ? noise : 0;
-        ring = ring < 0 ? -ring : 0; noise = noise < 0 ? -noise : 0;
-        float detune = 0.5f * p[P_DETUNE] * p[P_DETUNE], hz = 440 / e->rate;
-        float a_note = base + roundf(48 * p[P_A_COARSE] - 24) + 2 * p[P_A_FINE] - 1 + 24 * sync;
-        float b_note = base + roundf(48 * p[P_B_COARSE] - 24) + 2 * p[P_B_FINE] - 1;
-        float a_level = p[P_A_LEVEL] * p[P_A_LEVEL], b_level = p[P_B_LEVEL] * p[P_B_LEVEL], fm = p[P_FM] * p[P_FM];
-        float a_mid = 0.05f + 0.9f * p[P_A_SHAPE], b_mid = 0.05f + 0.9f * p[P_B_SHAPE];
-        float gain = 2 * p[P_INPUT_GAIN], drive = 0.7f * exp2f(-3.32f + 3.32f * p[P_DRIVE]);
-        float tone = 1 - expf(-6.2832f * 200 * exp2f(6 * p[P_FB_TONE]) / e->rate), feedback = p[P_FEEDBACK] / drive;
-        for (int s = 0; s < 2; s++) {
-            float apart = s ? -detune : detune, a_step = hz * semitones(a_note + apart), b_step = hz * semitones(b_note - apart);
-            if (a_step > 0.45f) a_step = 0.45f;
-            if (b_step > 0.45f) b_step = 0.45f;
-            for (int i = 0; i < BLOCK; i++) {
-                float wrap, unused;
-                float b = osc_run(&v->b[s], b_step, 3 * p[P_B_WAVE], b_mid, 0, -1, &wrap);
-                float a = osc_run(&v->a[s], a_step, 3 * p[P_A_WAVE], a_mid, fm * b, sync > 0 ? wrap : -1, &unused);
-                out[2 * n + s][i] = a * a_level + b * b_level + a * b * ring + in[4 + s][i] * ext * gain * gain;
-            }
-        }
+    /* control voltages */
+    if (p[P_GLIDE] < 0.01f) v->pitch = v->target;
+    else v->pitch += (v->target - v->pitch) * (1 - expf(-4.6f * dt / param_time(0.8f * p[P_GLIDE])));
+    float key = (v->pitch - 60) / 12, sweep = 3 * p[P_LFO2_DEPTH] * p[P_LFO2_DEPTH] * e->wobble[v->track][1];
+    cv->dac[CV_F1_CUTOFF] = cv_f1_cutoff(&e->cal[n], param_cutoff(p[P_F1_CUTOFF]) + 8 * param_centre(p[P_F1_ENV]) * env[1] + key * p[P_F1_KEY] + sweep);
+    cv->dac[CV_F2_CUTOFF] = cv_f2_cutoff(&e->cal[n], param_cutoff(p[P_F2_CUTOFF]) + 8 * param_centre(p[P_F2_ENV]) * env[2] + key * p[P_F2_KEY] + sweep);
+    cv->dac[CV_F1_RESO] = cv_f1_reso(p[P_F1_RESO]);
+    cv->dac[CV_F2_RESO] = cv_f2_reso(p[P_F2_RESO]);
+    levels(p, env[0] * v->velocity, cv);
+    if (v->testing) *cv = v->test;
+
+    /* sound: the two sides are the same patch detuned apart, one for each filter */
+    float base = v->pitch + e->bend[v->track] + p[P_LFO1_DEPTH] * p[P_LFO1_DEPTH] * e->wobble[v->track][0] - 69;
+    float ring = param_centre(p[P_RING_SYNC]), noise = param_centre(p[P_NOISE_EXT]);
+    float sync = ring > 0 ? ring : 0, ext = noise > 0 ? noise : 0;
+    ring = ring < 0 ? -ring : 0; noise = noise < 0 ? -noise : 0;
+    float detune = 0.5f * p[P_DETUNE] * p[P_DETUNE], hz = 440 / e->rate;
+    float a_note = base + roundf(48 * p[P_A_COARSE] - 24) + 2 * p[P_A_FINE] - 1 + 24 * sync;
+    float b_note = base + roundf(48 * p[P_B_COARSE] - 24) + 2 * p[P_B_FINE] - 1;
+    float a_level = p[P_A_LEVEL] * p[P_A_LEVEL], b_level = p[P_B_LEVEL] * p[P_B_LEVEL], fm = p[P_FM] * p[P_FM];
+    float a_mid = 0.05f + 0.9f * p[P_A_SHAPE], b_mid = 0.05f + 0.9f * p[P_B_SHAPE];
+    float gain = 2 * p[P_INPUT_GAIN], drive = 0.7f * exp2f(-3.32f + 3.32f * p[P_DRIVE]);
+    float tone = 1 - expf(-6.2832f * 200 * exp2f(6 * p[P_FB_TONE]) / e->rate), feedback = p[P_FEEDBACK] / drive;
+    for (int s = 0; s < 2; s++) {
+        float apart = s ? -detune : detune, a_step = hz * semitones(a_note + apart), b_step = hz * semitones(b_note - apart);
+        if (a_step > 0.45f) a_step = 0.45f;
+        if (b_step > 0.45f) b_step = 0.45f;
         for (int i = 0; i < BLOCK; i++) {
-            e->noise = e->noise * 1664525 + 1013904223;
-            v->fb_low += tone * (in[n][i] - v->fb_low);
-            v->fb_dc += 0.001f * (v->fb_low - v->fb_dc);
-            float extra = noise * (float)(int32_t)e->noise * (1 / 2147483648.0f) + feedback * (v->fb_low - v->fb_dc);
-            for (int s = 0; s < 2; s++) out[2 * n + s][i] = soft_clip(drive * (out[2 * n + s][i] + extra));
+            float wrap, unused;
+            float b = osc_run(&v->b[s], b_step, 3 * p[P_B_WAVE], b_mid, 0, -1, &wrap);
+            float a = osc_run(&v->a[s], a_step, 3 * p[P_A_WAVE], a_mid, fm * b, sync > 0 ? wrap : -1, &unused);
+            out[s][i] = a * a_level + b * b_level + a * b * ring + in[4 + s][i] * ext * gain * gain;
         }
     }
+    for (int i = 0; i < BLOCK; i++) {
+        v->noise = v->noise * 1664525 + 1013904223;
+        v->fb_low += tone * (in[n][i] - v->fb_low);
+        v->fb_dc += 0.001f * (v->fb_low - v->fb_dc);
+        float extra = noise * (float)(int32_t)v->noise * (1 / 2147483648.0f) + feedback * (v->fb_low - v->fb_dc);
+        for (int s = 0; s < 2; s++) out[s][i] = soft_clip(drive * (out[s][i] + extra));
+    }
+}
+
+void engine_block(engine_t *e, const float in[SOUND_IN][BLOCK], float out[SOUND_OUT][BLOCK], cv_t cv[VOICES]) {
+    engine_prepare(e);
+    for (int n = 0; n < VOICES; n++) engine_voice(e, n, in, &out[2 * n], &cv[n]);
 }

@@ -1,7 +1,9 @@
-/* Runs the RP2350 program against a simulated board: power supply, sound chip, I2C chips, knobs, buttons, MIDI. */
+/* Runs the RP2350 program against a simulated board: power supply, I2C chips, knobs, buttons, MIDI. The sound chip is simulated
+ * down to its pins only: behind them run the real core/chip.c and core/engine.c. */
 #include <setjmp.h>
 #include <string.h>
 #include "fake.h"
+#include "chip.h"
 #include "chips.h"
 #include "cv.h"
 #include "lcd.h"
@@ -15,7 +17,9 @@ static bool pin[48], cable = true, chip_up, closed[CHAIN_BITS], codec_ok = true,
 static uint16_t knob[KNOB_BOARDS][KNOB_CHANNELS];
 static uint adc;
 static int shift, codec_writes, volume_code = -1, pitch_code = -1, notes_on, notes_off, note, chip_starts, bad_unmute;
-static link_t chip;
+static chip_t chip;
+static engine_t engine;
+static float loud[VOICES];                      /* highest level of each voice since last asked */
 static int32_t param[256];
 static uint8_t midi[64];
 static int midi_n, midi_i;
@@ -59,17 +63,34 @@ int spi_write_read_blocking(int bus, const uint8_t *out, uint8_t *in, size_t n) 
     now += 52;
     CHECK(!pin[PIN_LNK_CS] && n == LINK_BYTES);
     if (!cable || !chip_up) { memset(in, 0xFF, n); return (int)n; }
-    msg_t m[LINK_MSGS];
-    link_build(&chip, in);
-    int k = link_receive(&chip, out, m);
-    if (chip.peer_restarted) { chip.peer_restarted = false; link_send(&chip, MSG_CLOCKS_OK, 0, 1); }
+    msg_t m[CHIP_MSGS];
+    chip_reply(&chip, in);
+    int k = chip_receive(&chip, out, m);
     for (int i = 0; i < k; i++) {
+        engine_message(&engine, m[i]);
         if (m[i].type == MSG_PARAM) param[m[i].index] = m[i].value;
         if (m[i].type == MSG_NOTE_ON) { notes_on++; note = m[i].value >> 8; }
         if (m[i].type == MSG_NOTE_OFF) notes_off++;
     }
     return (int)n;
 }
+
+static void start_chip(void) { chip_init(&chip); chip_clocks(&chip, true); engine_init(&engine, 48000); }
+
+static void run_chip(void) {                     /* one millisecond of sound */
+    static float in[SOUND_IN][BLOCK], out[SOUND_OUT][BLOCK];
+    static int32_t slots[BLOCK][SLOTS];
+    static cv_t cv[VOICES];
+    msg_t m[1];
+    if (chip_idle(&chip, 1, m)) engine_message(&engine, m[0]);
+    for (int b = 0; b < 3; b++) {
+        engine_block(&engine, in, out, cv);
+        sound_to_slots(out, slots);
+        for (int i = 0; i < BLOCK; i++) for (int s = 0; s < SLOTS; s++) loud[s / 2] = fmaxf(loud[s / 2], fabsf((float)slots[i][s] / 2147483648.0f));
+    }
+}
+
+static int sounding(void) { int n = 0; for (int v = 0; v < VOICES; v++) { n += loud[v] > 0.01f; loud[v] = 0; } return n; }
 
 static void forget(void) { for (int i = 0; i < 256; i++) param[i] = -1; }
 static int known(void) { int c = 0; for (int i = 0; i < 256; i++) c += param[i] >= 0; return c; }
@@ -87,7 +108,8 @@ static void addresses(void) {
 void watchdog_update(void) {
     static uint32_t ms;
     if (pin[PIN_X_RESET]) { chip_up = false; booted = now; }
-    else if (!chip_up && now - booted > 300000) { chip_up = true; chip_starts++; link_init(&chip); link_send(&chip, MSG_CLOCKS_OK, 0, 1); }
+    else if (!chip_up && now - booted > 300000) { chip_up = true; chip_starts++; start_chip(); }
+    if (chip_up) run_chip();
 
     switch (ms++) {
     case 0: CHECK(pin[PIN_X_RESET] && !pin[PIN_UNMUTE] && !pin[PIN_CODEC_RST] && !pin[PIN_USB_EN]); break;
@@ -95,8 +117,8 @@ void watchdog_update(void) {
     case 2500: CHECK(!pin[PIN_UNMUTE]); CHECK(chip_starts == 1); volume_ok = true; break;
     case 4000: CHECK(pin[PIN_UNMUTE]); CHECK(known() == TRACKS * P_COUNT); EQ(param[P_F1_CUTOFF], 65535); EQ(param[192 + P_F1_CUTOFF], 65535); EQ(param[P_A_COARSE], 0); NEAR(param[P_LFO2_DEPTH], 32768, 300);
         EQ(volume_code, 4095); CHECK(strstr(screen[0], "T1")); CHECK(!strncmp(screen[TEXT_LINES], "", 1)); knob[2][7] = 4080; NEAR(pitch_code, 21845, 1); break;
-    case 4300: EQ(volume_code, 0); send(0x90, 72, 100); break;
-    case 4310: EQ(notes_on, 1); EQ(note, 72); CHECK(pin[PIN_GATE]); NEAR(pitch_code, 26214, 1); send(0x80, 72, 0); break;
+    case 4300: EQ(volume_code, 0); EQ(sounding(), 0); send(0x90, 72, 100); break;
+    case 4310: EQ(notes_on, 1); EQ(sounding(), 1); EQ(note, 72); CHECK(pin[PIN_GATE]); NEAR(pitch_code, 26214, 1); send(0x80, 72, 0); break;
     case 4320: EQ(notes_off, 1); CHECK(!pin[PIN_GATE]); button(BTN_STEP_1, true); break;
     case 4340: button(BTN_STEP_1, false); break;
     case 4400: CHECK(lights[STEP_LED(0)] > lights[STEP_LED(1)]); CHECK((lights[0] & 0xFF) == 0); button(BTN_PLAY, true); break;
@@ -108,12 +130,13 @@ void watchdog_update(void) {
     case 4560: EQ(notes_off, 1); send(0xFA, 0, 0); midi_n = 1; notes_on = 0; break;
     case 4570: EQ(notes_on, 0); clock_irq(PIN_CLKIN, GPIO_IRQ_EDGE_FALL); break;                /* waits for the outside clock, then starts */
     case 4600: EQ(notes_on, 1); send(0xFC, 0, 0); midi_n = 1; break;
-    case 4620: notes_on = 0; link_send(&chip, MSG_USB_MIDI, 0x91, 64 << 8 | 90); break;         /* a key from the computer */
-    case 4640: EQ(notes_on, 1); EQ(note, 64); link_send(&chip, MSG_USB_MIDI, 0x81, 64 << 8); break;
-    case 4700: cable = false; break;                                                           /* link cable breaks: silence, then all comes back by itself */
-    case 4900: CHECK(!pin[PIN_UNMUTE]); CHECK(!pin[PIN_X_RESET]); forget(); cable = true; break;
+    case 4620: notes_on = 0; link_send(&chip.link, MSG_USB_MIDI, 0x91, 64 << 8 | 90); break;         /* a key from the computer */
+    case 4640: EQ(notes_on, 1); EQ(note, 64); break;
+    case 4700: cable = false; break;                                                           /* link cable breaks with a key down: silence, then all comes back by itself */
+    case 5400: { int held = 0; for (int v = 0; v < VOICES; v++) held += engine.v[v].env[0].stage == ENV_ATTACK || engine.v[v].env[0].stage == ENV_DECAY; EQ(held, 0); }
+        CHECK(!pin[PIN_UNMUTE]); CHECK(!pin[PIN_X_RESET]); forget(); cable = true; break;
     case 6500: CHECK(pin[PIN_UNMUTE]); EQ(chip_starts, 1); EQ(known(), TRACKS * P_COUNT); break;
-    case 6600: forget(); link_init(&chip); link_send(&chip, MSG_CLOCKS_OK, 0, 1); break;      /* sound chip restarts faster than the link can notice */
+    case 6600: forget(); start_chip(); break;      /* sound chip restarts faster than the link can notice */
     case 8000: CHECK(pin[PIN_UNMUTE]); EQ(known(), TRACKS * P_COUNT); chip_up = false; booted = now + 60000000; forget(); break;      /* and one that hangs is reset */
     case 14000: CHECK(pin[PIN_UNMUTE]); EQ(chip_starts, 2); EQ(known(), TRACKS * P_COUNT); break;
     case 14100: pin[PIN_PGOOD] = false; break;

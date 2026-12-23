@@ -6,7 +6,7 @@ Written against the board designs and tested on a PC. **None of it has run on re
 |---|---|---|
 | `core/` | Shared code with no pins in it: sound engine, envelopes, sequencer, controls, MIDI, the link between the two chips | Tested on a PC |
 | `rp2350/` | Program for the RP2350B: panel, screen, lights, MIDI, power-up and muting | Builds; tested on a simulated board, except the screen drawing |
-| `xmos/` | Program for the XU316: runs `core/engine.c` and drives the converters | Not started. Needs the XMOS XTC tools |
+| `xmos/` | Program for the XU316: pins, clocks and threads around `core/chip.c` and `core/engine.c` | Not started. Needs the XMOS XTC tools (`xcc`), not only their VS Code extension |
 | `test/` | Tests for `core/`, and the simulated board | |
 | `tools/gen_hw_map.py` | Writes `core/hw_map.*` (pins, knobs, buttons) from the board designs | |
 
@@ -64,4 +64,15 @@ All six are the same. Bridge one solder jumper on each, by where it sits:
 
 ## The link
 
-The RP2350 is SPI master on LNK_*, mode 0, 10 MHz, one 64-byte frame each way about every millisecond. `core/link.*` is used on both sides. The XU316 must send `MSG_CLOCKS_OK` (value 1) once the codec clocks run, and again whenever `peer_restarted` is set.
+The RP2350 is SPI master on LNK_*, mode 0, 10 MHz, one 64-byte frame each way about every millisecond. `core/link.*` is used on both sides.
+
+## What the XMOS program has to do
+
+`core/chip.*` holds the parts that need no hardware; the simulated board already runs them.
+
+- Tile 0, link thread: `chip_reply` before each frame, `chip_receive` after it, and `chip_idle` on a timer. Pass the messages on to tile 1.
+- Tile 0: call `chip_clocks` when the codec clocks start or stop. The RP2350 keeps the outputs muted until it hears this.
+- Tile 1, every 16 samples: `engine_message` for what has arrived, then `engine_prepare`, then `engine_voice` once per voice on four threads.
+- `slots_to_sound` and `sound_to_slots` convert to and from the codec's eight 32-bit slots. `cv_words` and `cv_nibbles` make the bits for the voice cards.
+
+Not measured yet: whether one voice fits in one thread. The limit is 333 microseconds per block.
