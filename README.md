@@ -10,7 +10,7 @@ A desktop synthesiser with digital oscillators and a true analog path. An XMOS X
 - CV, gate, clock, expression and sustain sockets
 - 9 board designs, each under 100 x 100 mm, joined by ribbon cables
 
-**Status: designed and checked in software. Nothing has been built or powered yet, and there is no firmware.** Build one voice card first.
+**Status: designed and checked in software. Nothing has been built or powered yet. The firmware is part done and makes no sound yet:** see [firmware/](firmware/README.md). Build one voice card first.
 
 ## Pictures
 
@@ -38,6 +38,7 @@ Some 3D models are simplified shapes, made by `hardware/lib/models.py` for parts
 | `hardware/<board>/fab/` | Files to send to the board factory |
 | [hardware/order-list.csv](hardware/order-list.csv) | Every part for one synth, with LCSC codes |
 | [hardware/mechanical/](hardware/mechanical/) | Panel drawing and dimensions |
+| [firmware/](firmware/README.md) | Programs for the two processors, with their tests |
 | [docs/](docs/superpowers/) | Design document and voice card plan |
 
 The boards are KiCad 10 projects written by the Python scripts in each `gen` folder and in `hardware/lib`. Tracks were routed with Freerouting.

@@ -1,0 +1,19 @@
+; Step lights, SK6812: 12 cycles of 0.1 us per bit. Zero: 0.3 us high. One: 0.6 us high.
+.program lights
+.side_set 1
+.wrap_target
+bit:
+    out x, 1        side 0 [5]
+    jmp !x low      side 1 [2]
+    jmp bit         side 1 [2]
+low:
+    nop             side 0 [2]
+.wrap
+
+; Screen: clock and data only, data changes while the clock is low. Two cycles per bit.
+.program lcd
+.side_set 1
+.wrap_target
+    out pins, 1     side 0
+    nop             side 1
+.wrap

@@ -23,7 +23,7 @@ for name, (fb, fj), to, n in RUNS:
 L += ["", "## Firmware notes", "",
       "- **Sound stays off until the RP2350 sets UNMUTE high.** Set the volume chip first: it wakes at full volume.",
       "- The codec is a clock slave at I2C 0x44, set for differential inputs. MCLK is 24.576 MHz and comes from the audio board.",
-      "- I2C main bus: codec 0x44, volume MCP4728 0x60 (use VDD as reference), CV DAC80501 0x48 (REF-DIV = 1), mux PCA9548A 0x70. Mux channels 0 to 3 are voice cards 1 to 4.",
+      "- I2C main bus: codec 0x44, volume MCP4728 0x60 (use VDD as reference), CV DAC80501 0x48 (REF-DIV = 1), mux PCA9548A 0x70. Mux channels 0 to 3 are voice cards 1 to 4. Keep them closed: each card's temperature sensor is also at 0x48, so with a channel open it clashes with the CV converter.",
       "- Voice bus: the four cards share clock and selects, each with its own data line. The switch register samples on the rising clock edge and the DAC on the falling edge.",
       "- USB host power is off until GPIO1 goes high. The XMOS debug header is 1.8 V: use an XTAG4 or newer.",
       "- First RP2350 program: use the 3-pin debug plug, or hold BOOT at power-up and load through the USB host socket with an A-to-A cable.", "",

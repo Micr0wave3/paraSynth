@@ -11,3 +11,6 @@ hardware/*/gen/freerouting*.log
 hardware/*/gen/positions-raw.csv
 hardware/*/gen/placement_*.txt
 *.class
+
+firmware/test/build/
+firmware/rp2350/build/
