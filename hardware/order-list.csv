@@ -144,7 +144,7 @@ by hand,C2798029,67643-0910,USB host,1,,1,0.8229,2109,digital-board 1,
 by hand,C3096093,PJ-102AH,15 V DC,1,,1,1.0769,3459,power-board 1,
 by hand,C6216157,SDS-50J,MIDI in,3,,3,4.6854,254,power-board 3,
 by hand,,SJ1-3523N,Clock in,4,,4,,,sockets-board 4,Not at LCSC
-by hand,C209779,"RK09K1130A5R or D-shaft equal, 10 k linear, 20 mm shaft",9 mm vertical potentiometer,60,,60,0.8475,5512,knob-board 60,
+by hand,C209779,"RK09K1130A5R or D-shaft equal, 10 k linear, 20 mm shaft",9 mm vertical potentiometer,50,,50,0.8475,5512,knob-board 50,The boards have 60 positions; leave out the ones with no hole in the panel
 by hand,,MSP2807,"2.8 inch 320x240 SPI screen module, ILI9341",1,,1,,,screen-board 1,Sold as a 2.8 inch ILI9341 SPI module
 by hand,,"EC11E15244B2 (H20, D-shaft, with switch)",Rotary encoder with push switch,6,,6,,,screen-board 6,Not at LCSC
 cable,,2x10 2.54 mm IDC ribbon plug,Socket that clamps onto ribbon cable,10,,10,,,"voice analog 8, screen 2",

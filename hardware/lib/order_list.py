@@ -8,6 +8,7 @@ NOTES = {
     "PCM5102APWR": "Nearly sold out. PCM5100APWR (C131154) has the same pins with more noise",
     "ASE-24.576MHZ-LC-T": "Nearly sold out. OT2EL4C4JI-111OLP-24.576M (C5203547) is an unchecked alternative",
     "AOTA-B201610S3R3-101-T": "Sold out at LCSC, buy elsewhere. Do not swap for an unmarked inductor: the direction matters",
+    "RK09K1130A5R or D-shaft equal, 10 k linear, 20 mm shaft": "The boards have 60 positions; leave out the ones with no hole in the panel",
     "TLV75518PDBVR": "Low stock", "XU316-1024-TQ128-C24": "Low stock and the dearest part",
     "PCA9548APW,118": "Replaces TCA9548APWR: same pins and address",
     "PTS645SH50SMTR92LFS": "Firmer (2 N) than the first choice, which had too few in stock",
@@ -25,6 +26,10 @@ for kind, name in (("factory", "bom-assembly.csv"), ("by hand", "bom-hand-solder
             assert t["code"] == r["LCSC Part #"], r
             t["n"] += int(r["Qty"]) * k
             t["where"][b] = t["where"].get(b, 0) + int(r["Qty"]) * k
+# all six knob boards are alike, but the panel only has holes for some of their positions
+knobs = sum(i["kind"] == "knob" for i in json.load(open(os.path.join(HW, "mechanical", "dimensions.json")))["panel_items"])
+pot = next(t for (_, m), t in T.items() if m.startswith("RK09K"))
+pot["n"] = pot["where"]["knob-board"] = knobs
 sys.argv = [sys.argv[0], "digital-board"]
 sys.path.insert(0, HERE)
 from cables import CABLES, RUNS
