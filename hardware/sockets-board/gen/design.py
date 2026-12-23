@@ -55,7 +55,7 @@ SHEET = {"DAC80501ZDGS": ic("DAC80501ZDGS", """
          "74AHCT1G125": {"1": "", "2": "", "3": "GND", "4": "", "5": "VCC"}}                              # TI SCLS378: /OE A GND Y VCC
 SUPPLY = {"DAC80501ZDGS": {1: "+5V", 4: "GND"}, "OPA1678": {8: "+12V", 4: "-12V"}, "74AHCT1G125": {5: "+5V", 3: "GND"}}
 S("J7", "CV", {"T": "CV_T", "R": None, "S": "GND"}, B)
-add("U4", "paraSynth:DAC80501ZDGS", "Package_SO:MSOP-10_3x3mm_P0.5mm", "DAC80501ZDGS", {1: "+5V", 2: "DAC", 3: None, 4: "GND", 5: "+5V", 6: "SCL", 7: "GND", 8: "SDA", 9: None, 10: "VREF"}, B, mpn="DAC80501ZDGSR")
+add("U4", "paraSynth:DAC80501ZDGS", "Package_SO:MSOP-10_3x3mm_P0.5mm", "DAC80501ZDGS", {1: "+5V", 2: "DAC", 3: None, 4: "GND", 5: "+5V", 6: "SCL", 7: "SDA", 8: "SDA", 9: None, 10: "VREF"}, B, mpn="DAC80501ZDGSR")
 C("330n", "VREF", "GND", B, near=("U4", 10)); decouple("U4", 1, "+5V"); C("10u", "+5V", "GND", B, fp=C0805)
 add("U5", "Amplifier_Operational:OPA1678", SO8, "OPA1678", {3: "VREF", 2: "VREFB", 1: "VREFB", 5: "DAC", 6: "CV_N", 7: "CV_O", 8: "+12V", 4: "-12V"}, B)
 decouple("U5", 8, "+12V"); decouple("U5", 4, "-12V")

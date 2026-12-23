@@ -76,6 +76,13 @@ static int known(void) { int c = 0; for (int i = 0; i < 256; i++) c += param[i] 
 static void send(uint8_t a, uint8_t b, uint8_t c) { midi_n = midi_i = 0; midi[midi_n++] = a; midi[midi_n++] = b; midi[midi_n++] = c; }
 static void button(int b, bool down) { for (int i = 0; i < CHAIN_BITS; i++) if (chain_map[i] == b) closed[i] = down; }
 
+/* what the board designs say: no chip on the main bus may share an address with one behind the mux */
+static void addresses(void) {
+    static const int bus[] = {I2C_CODEC, I2C_PITCH_CV, I2C_VOLUME, I2C_MUX}, card[] = {I2C_CARD_TEMP, I2C_CARD_EEPROM};
+    for (int i = 0; i < 4; i++) for (int j = 0; j < 2; j++) CHECK(bus[i] != card[j]);
+    EQ(I2C_PITCH_CV, 0x4A);
+}
+
 /* called once per turn of the main loop */
 void watchdog_update(void) {
     static uint32_t ms;
@@ -118,6 +125,7 @@ void watchdog_update(void) {
 }
 
 int main(void) {
+    addresses();
     forget();
     pin[PIN_SUSTAIN] = true;                     /* a pedal that is closed at rest */
     for (int b = 0; b < KNOB_BOARDS; b++) for (int c = 0; c < KNOB_CHANNELS; c++) knob[b][c] = c == KNOB_CH_ZERO ? 20 : c == KNOB_CH_FULL ? 4080 : 2050;

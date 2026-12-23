@@ -3,7 +3,7 @@
 #define CHIPS_H
 #include <stdint.h>
 
-enum { I2C_CODEC = 0x44, I2C_PITCH_CV = 0x48, I2C_VOLUME = 0x60, I2C_MUX = 0x70,      /* main bus */
+enum { I2C_CODEC = 0x44, I2C_PITCH_CV = 0x4A, I2C_VOLUME = 0x60, I2C_MUX = 0x70,      /* main bus */
        I2C_CARD_TEMP = 0x48, I2C_CARD_EEPROM = 0x50 };                               /* behind the mux, one set per voice card */
 
 typedef struct { uint8_t reg, value; } reg8_t;

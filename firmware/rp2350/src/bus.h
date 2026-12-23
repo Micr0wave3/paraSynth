@@ -1,5 +1,5 @@
 /* The I2C chips. Every call returns within a few milliseconds, even with a chip missing.
- * The voice card channels of the mux stay closed: the cards' temperature sensors have the same address as the pitch CV converter. */
+ * The voice card channels of the mux stay closed: nothing on the cards is read yet. */
 #ifndef BUS_H
 #define BUS_H
 #include <stdbool.h>
