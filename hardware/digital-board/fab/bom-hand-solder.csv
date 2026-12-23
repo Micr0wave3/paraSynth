@@ -1,0 +1,11 @@
+Comment,Designator,Footprint,LCSC Part #,Manufacturer Part,Description,Qty
+VOICE 1,J1,IDC-Header_2x07_P2.54mm_Vertical,C2977595,"2x7 2.54 mm shrouded IDC box header, straight",Through-hole,1
+VOICE 2,J2,IDC-Header_2x07_P2.54mm_Vertical,C2977595,"2x7 2.54 mm shrouded IDC box header, straight",Through-hole,1
+VOICE 3,J3,IDC-Header_2x07_P2.54mm_Vertical,C2977595,"2x7 2.54 mm shrouded IDC box header, straight",Through-hole,1
+VOICE 4,J4,IDC-Header_2x07_P2.54mm_Vertical,C2977595,"2x7 2.54 mm shrouded IDC box header, straight",Through-hole,1
+FROM POWER,J5,IDC-Header_2x07_P2.54mm_Vertical,C2977595,"2x7 2.54 mm shrouded IDC box header, straight",Through-hole,1
+AUDIO,J6,IDC-Header_2x15_P2.54mm_Vertical,C49568045,"2x15 2.54 mm shrouded IDC box header, straight",Through-hole,1
+KNOBS,J7,IDC-Header_2x08_P2.54mm_Vertical,C2977594,"2x8 2.54 mm shrouded IDC box header, straight",Through-hole,1
+SCREEN,J8,IDC-Header_2x10_P2.54mm_Vertical,C2977593,"2x10 2.54 mm shrouded IDC box header, straight",Through-hole,1
+SOCKETS,J9,IDC-Header_2x07_P2.54mm_Vertical,C2977595,"2x7 2.54 mm shrouded IDC box header, straight",Through-hole,1
+USB host,J13,USB_A_67643,C2798029,67643-0910,USB host,1

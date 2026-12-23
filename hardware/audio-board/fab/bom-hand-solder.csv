@@ -1,0 +1,13 @@
+Comment,Designator,Footprint,LCSC Part #,Manufacturer Part,Description,Qty
+VOICE 1,J1,IDC-Header_2x10_P2.54mm_Vertical,C2977593,"2x10 2.54 mm shrouded IDC box header, straight",Through-hole,1
+VOICE 2,J2,IDC-Header_2x10_P2.54mm_Vertical,C2977593,"2x10 2.54 mm shrouded IDC box header, straight",Through-hole,1
+VOICE 3,J3,IDC-Header_2x10_P2.54mm_Vertical,C2977593,"2x10 2.54 mm shrouded IDC box header, straight",Through-hole,1
+VOICE 4,J4,IDC-Header_2x10_P2.54mm_Vertical,C2977593,"2x10 2.54 mm shrouded IDC box header, straight",Through-hole,1
+FROM POWER,J5,IDC-Header_2x05_P2.54mm_Vertical,C2977596,"2x5 2.54 mm shrouded IDC box header, straight",Through-hole,1
+DIGITAL,J6,IDC-Header_2x15_P2.54mm_Vertical,C49568045,"2x15 2.54 mm shrouded IDC box header, straight",Through-hole,1
+In L,J7,NRJ4HF,,NRJ4HF,In L,1
+In R,J8,NRJ4HF,,NRJ4HF,In R,1
+SSI2162,U11,SSOP-10_3.9x4.9mm_P1.00mm,,SSI2162SS-RT,SSI2162,1
+Out L,J10,NRJ6HF,,NRJ6HF,Out L,1
+Out R,J11,NRJ6HF,,NRJ6HF,Out R,1
+Phones,J9,NRJ6HF,,NRJ6HF,Phones,1

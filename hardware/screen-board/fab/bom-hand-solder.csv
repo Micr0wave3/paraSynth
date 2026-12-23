@@ -1,0 +1,5 @@
+Comment,Designator,Footprint,LCSC Part #,Manufacturer Part,Description,Qty
+DIGITAL,J1,IDC-Header_2x10_P2.54mm_Vertical,C2977593,"2x10 2.54 mm shrouded IDC box header, straight","Through-hole, fitted on the back",1
+OUT,J2,IDC-Header_2x05_P2.54mm_Vertical,C2977596,"2x5 2.54 mm shrouded IDC box header, straight","Through-hole, fitted on the back",1
+MSP2807 screen,J3,PinHeader_1x14_P2.54mm_Vertical,,MSP2807,"2.8 inch 320x240 SPI screen module, ILI9341",1
+EC11E,"ENC1,ENC2,ENC3,ENC4,ENC5,ENC6",EC11E_Switch_TightCourtyard,,"EC11E15244B2 (H20, D-shaft, with switch)",Rotary encoder with push switch,6

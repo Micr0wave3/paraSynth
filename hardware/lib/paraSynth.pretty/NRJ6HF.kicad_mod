@@ -1,0 +1,270 @@
+(footprint "NRJ6HF"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "KiCad's Neutrik NRJ6HF footprint, courtyard drawn to the body so sockets can sit 16.3 mm apart")
+	(tags "neutrik jack slim")
+	(property "Reference" "REF**"
+		(at 6.35 -3.5 0)
+		(layer "F.SilkS")
+		(uuid "a5f40763-79f2-4f55-9bf0-7c3387e75ec5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Jack_6.35mm_Neutrik_NRJ6HF_Horizontal"
+		(at 6.35 15 0)
+		(layer "F.Fab")
+		(uuid "59a5eef4-a7b7-4983-9ec7-5d0564743659")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8de51c23-c445-4d1c-8883-30494a61c200")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "948d1c60-191a-44b9-a439-66f6f509bd26")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start 16.95 -2.09)
+		(end 16.95 13.66)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "9822be6f-df28-4dc7-94c5-ef831b2953de")
+	)
+	(fp_line
+		(start -7.6 -2.25)
+		(end 17 -2.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "2c22f02b-383e-4b12-95ce-55bf56a6f88f")
+	)
+	(fp_line
+		(start -7.6 13.8)
+		(end -7.6 -2.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "c5d9712a-b178-4442-b070-d9ccc5f8234b")
+	)
+	(fp_line
+		(start 17 -2.25)
+		(end 17 13.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "1ad50b55-70fb-4028-8fcd-84a6cde8db98")
+	)
+	(fp_line
+		(start 17 13.8)
+		(end -7.6 13.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "bbc8a103-256d-41a8-96b5-9a60f935813d")
+	)
+	(fp_line
+		(start -7.35 -2.09)
+		(end 16.95 -2.09)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a0d5e734-303a-4912-9cae-3050807ba8a9")
+	)
+	(fp_line
+		(start -7.35 13.66)
+		(end -7.35 -2.09)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "00530e49-be5e-48fc-8748-b7acf0c2b6a8")
+	)
+	(fp_line
+		(start 16.95 -2.09)
+		(end 16.95 13.66)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "40179426-194e-4544-8397-877362225537")
+	)
+	(fp_line
+		(start 16.95 12.73)
+		(end 25.85 12.73)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5acd9544-1334-418c-9026-034a365ee5f1")
+	)
+	(fp_line
+		(start 16.95 13.66)
+		(end -7.35 13.66)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f4a81890-894f-404e-a4a3-17b0378e61ff")
+	)
+	(fp_line
+		(start 25.85 1.73)
+		(end 16.95 1.73)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7214b264-84ef-4e84-8db0-92b7c718663e")
+	)
+	(fp_line
+		(start 25.85 12.73)
+		(end 25.85 1.73)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "06b689e0-90c2-42fa-8807-fff8e45a3189")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 6.35 5.715 0)
+		(layer "F.Fab")
+		(uuid "68b2167d-f8d2-42f9-86b8-916148b07665")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "" np_thru_hole circle
+		(at 3.15 2.13)
+		(size 3 3)
+		(drill 3)
+		(layers "*.Cu" "*.Mask")
+		(uuid "8720b79b-44c4-435c-a80d-ea3cdc2e78bf")
+	)
+	(pad "" np_thru_hole circle
+		(at 9.5 0)
+		(size 2 2)
+		(drill 2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "ebbff32b-57f7-4530-a857-b23793b6b414")
+	)
+	(pad "" np_thru_hole circle
+		(at 9.5 11.43)
+		(size 2 2)
+		(drill 2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "42d21cba-f7ca-4128-8fe8-24bce6455a8a")
+	)
+	(pad "R" thru_hole circle
+		(at 6.35 0)
+		(size 3 3)
+		(drill 1.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5f85e231-f744-41ec-9369-abfb70875843")
+	)
+	(pad "RN" thru_hole circle
+		(at 6.35 11.43)
+		(size 3 3)
+		(drill 1.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "780046af-a237-4a4b-ac83-b2e908b28592")
+	)
+	(pad "S" thru_hole circle
+		(at 12.7 0)
+		(size 3 3)
+		(drill 1.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "9acab625-0739-4562-b5e6-d007a71d3e18")
+	)
+	(pad "SN" thru_hole circle
+		(at 12.7 11.43)
+		(size 3 3)
+		(drill 1.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5979ff28-16c5-4464-9a48-0e34bf24a3d2")
+	)
+	(pad "T" thru_hole circle
+		(at 0 0)
+		(size 3 3)
+		(drill 1.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "9fac18df-6e71-43dd-ad27-15afcffb149f")
+	)
+	(pad "TN" thru_hole circle
+		(at 0 11.43)
+		(size 3 3)
+		(drill 1.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "f56e1701-785e-4c56-b794-20624ca8f5b6")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Connector_Audio.3dshapes/Jack_6.35mm_Neutrik_NRJ6HF_Horizontal.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

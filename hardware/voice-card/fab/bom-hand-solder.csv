@@ -1,0 +1,5 @@
+Comment,Designator,Footprint,LCSC Part #,Manufacturer Part,Description,Qty
+ANALOG 20-way,J1,IDC-Header_2x10_P2.54mm_Vertical,C2977593,"2x10 2.54 mm shrouded IDC box header, straight",Through-hole,1
+DIGITAL 14-way,J2,IDC-Header_2x07_P2.54mm_Vertical,C2977595,"2x7 2.54 mm shrouded IDC box header, straight",Through-hole,1
+SSI2144,U1,SSOP-16_3.9x4.9mm_P0.635mm,,SSI2144SS-TU,4-pole filter SSOP-16,1
+SSI2164,"U2,U3",SOIC-16_3.9x9.9mm_P1.27mm,,SSI2164S-TU,Quad VCA SOIC-16,2

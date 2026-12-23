@@ -1,0 +1,1507 @@
+{
+ "units": "mm",
+ "outside": {
+  "width": 424,
+  "depth": 214,
+  "height_front": 66,
+  "height_rear": 94,
+  "panel_length": 215.82,
+  "slope_deg": 7.45
+ },
+ "wall": 3,
+ "floor": 3,
+ "panel": 3,
+ "split_x": 212,
+ "stack": {
+  "standoff": 6,
+  "pcb": 1.6,
+  "cable_plug": 17,
+  "main_parts": 17,
+  "panel_to_pcb": 11,
+  "panel_plug": 17,
+  "spare": 4
+ },
+ "screen_module": {
+  "name": "MSP2807",
+  "x": 224.9,
+  "y": 145.8,
+  "w": 86,
+  "h": 50,
+  "thick": 5.6,
+  "parts_behind": 2.2,
+  "header_x": 308.9
+ },
+ "screw": "M3",
+ "boards": [
+  {
+   "name": "steps 1",
+   "design": "step board",
+   "x": 10.0,
+   "y": 8,
+   "w": 98,
+   "h": 28,
+   "level": "panel",
+   "holes": [
+    [
+     34.5,
+     12
+    ],
+    [
+     83.5,
+     12
+    ],
+    [
+     34.5,
+     32.5
+    ],
+    [
+     83.5,
+     32.5
+    ]
+   ]
+  },
+  {
+   "name": "steps 2",
+   "design": "step board",
+   "x": 112.0,
+   "y": 8,
+   "w": 98,
+   "h": 28,
+   "level": "panel",
+   "holes": [
+    [
+     136.5,
+     12
+    ],
+    [
+     185.5,
+     12
+    ],
+    [
+     136.5,
+     32.5
+    ],
+    [
+     185.5,
+     32.5
+    ]
+   ]
+  },
+  {
+   "name": "steps 3",
+   "design": "step board",
+   "x": 214.0,
+   "y": 8,
+   "w": 98,
+   "h": 28,
+   "level": "panel",
+   "holes": [
+    [
+     238.5,
+     12
+    ],
+    [
+     287.5,
+     12
+    ],
+    [
+     238.5,
+     32.5
+    ],
+    [
+     287.5,
+     32.5
+    ]
+   ]
+  },
+  {
+   "name": "steps 4",
+   "design": "step board",
+   "x": 316.0,
+   "y": 8,
+   "w": 98,
+   "h": 28,
+   "level": "panel",
+   "holes": [
+    [
+     340.5,
+     12
+    ],
+    [
+     389.5,
+     12
+    ],
+    [
+     340.5,
+     32.5
+    ],
+    [
+     389.5,
+     32.5
+    ]
+   ]
+  },
+  {
+   "name": "knobs 1T",
+   "design": "knob board",
+   "x": 10.0,
+   "y": 124,
+   "w": 98,
+   "h": 80,
+   "level": "panel",
+   "holes": [
+    [
+     14.0,
+     128
+    ],
+    [
+     104.0,
+     128
+    ],
+    [
+     14.0,
+     200
+    ],
+    [
+     104.0,
+     200
+    ]
+   ]
+  },
+  {
+   "name": "knobs 2T",
+   "design": "knob board",
+   "x": 112.0,
+   "y": 124,
+   "w": 98,
+   "h": 80,
+   "level": "panel",
+   "holes": [
+    [
+     116.0,
+     128
+    ],
+    [
+     206.0,
+     128
+    ],
+    [
+     116.0,
+     200
+    ],
+    [
+     206.0,
+     200
+    ]
+   ]
+  },
+  {
+   "name": "knobs 4T",
+   "design": "knob board",
+   "x": 316.0,
+   "y": 124,
+   "w": 98,
+   "h": 80,
+   "level": "panel",
+   "holes": [
+    [
+     320.0,
+     128
+    ],
+    [
+     410.0,
+     128
+    ],
+    [
+     320.0,
+     200
+    ],
+    [
+     410.0,
+     200
+    ]
+   ]
+  },
+  {
+   "name": "knobs 1L",
+   "design": "knob board",
+   "x": 10.0,
+   "y": 40,
+   "w": 98,
+   "h": 80,
+   "level": "panel",
+   "holes": [
+    [
+     14.0,
+     44
+    ],
+    [
+     104.0,
+     44
+    ],
+    [
+     14.0,
+     116
+    ],
+    [
+     104.0,
+     116
+    ]
+   ]
+  },
+  {
+   "name": "knobs 2L",
+   "design": "knob board",
+   "x": 112.0,
+   "y": 40,
+   "w": 98,
+   "h": 80,
+   "level": "panel",
+   "holes": [
+    [
+     116.0,
+     44
+    ],
+    [
+     206.0,
+     44
+    ],
+    [
+     116.0,
+     116
+    ],
+    [
+     206.0,
+     116
+    ]
+   ]
+  },
+  {
+   "name": "knobs 3L",
+   "design": "knob board",
+   "x": 214.0,
+   "y": 40,
+   "w": 98,
+   "h": 80,
+   "level": "panel",
+   "holes": [
+    [
+     218.0,
+     44
+    ],
+    [
+     308.0,
+     44
+    ],
+    [
+     218.0,
+     116
+    ],
+    [
+     308.0,
+     116
+    ]
+   ]
+  },
+  {
+   "name": "screen",
+   "design": "screen board",
+   "x": 214.0,
+   "y": 124,
+   "w": 98,
+   "h": 80,
+   "level": "panel",
+   "holes": [
+    [
+     218.0,
+     128
+    ],
+    [
+     308.0,
+     128
+    ],
+    [
+     218.0,
+     200
+    ],
+    [
+     308.0,
+     200
+    ]
+   ]
+  },
+  {
+   "name": "functions",
+   "design": "function board",
+   "x": 316.0,
+   "y": 40,
+   "w": 98,
+   "h": 80,
+   "level": "panel",
+   "holes": [
+    [
+     320.0,
+     44
+    ],
+    [
+     410.0,
+     44
+    ],
+    [
+     320.0,
+     116
+    ],
+    [
+     410.0,
+     116
+    ]
+   ]
+  },
+  {
+   "name": "voice 1",
+   "design": "voice card",
+   "x": 10.0,
+   "y": 6,
+   "w": 98,
+   "h": 80,
+   "level": "floor",
+   "holes": [
+    [
+     14.0,
+     10
+    ],
+    [
+     104.0,
+     10
+    ],
+    [
+     14.0,
+     82
+    ],
+    [
+     104.0,
+     82
+    ]
+   ]
+  },
+  {
+   "name": "voice 2",
+   "design": "voice card",
+   "x": 112.0,
+   "y": 6,
+   "w": 98,
+   "h": 80,
+   "level": "floor",
+   "holes": [
+    [
+     116.0,
+     10
+    ],
+    [
+     206.0,
+     10
+    ],
+    [
+     116.0,
+     82
+    ],
+    [
+     206.0,
+     82
+    ]
+   ]
+  },
+  {
+   "name": "voice 3",
+   "design": "voice card",
+   "x": 214.0,
+   "y": 6,
+   "w": 98,
+   "h": 80,
+   "level": "floor",
+   "holes": [
+    [
+     218.0,
+     10
+    ],
+    [
+     308.0,
+     10
+    ],
+    [
+     218.0,
+     82
+    ],
+    [
+     308.0,
+     82
+    ]
+   ]
+  },
+  {
+   "name": "voice 4",
+   "design": "voice card",
+   "x": 316.0,
+   "y": 6,
+   "w": 98,
+   "h": 80,
+   "level": "floor",
+   "holes": [
+    [
+     320.0,
+     10
+    ],
+    [
+     410.0,
+     10
+    ],
+    [
+     320.0,
+     82
+    ],
+    [
+     410.0,
+     82
+    ]
+   ]
+  },
+  {
+   "name": "audio",
+   "design": "audio board",
+   "x": 10.0,
+   "y": 111,
+   "w": 98,
+   "h": 98,
+   "level": "floor",
+   "holes": [
+    [
+     14.0,
+     115
+    ],
+    [
+     104.0,
+     115
+    ],
+    [
+     14.0,
+     205
+    ],
+    [
+     104.0,
+     205
+    ]
+   ]
+  },
+  {
+   "name": "digital",
+   "design": "digital board",
+   "x": 112.0,
+   "y": 111,
+   "w": 98,
+   "h": 98,
+   "level": "floor",
+   "holes": [
+    [
+     116.0,
+     115
+    ],
+    [
+     206.0,
+     115
+    ],
+    [
+     116.0,
+     205
+    ],
+    [
+     206.0,
+     205
+    ]
+   ]
+  },
+  {
+   "name": "sockets",
+   "design": "sockets board",
+   "x": 214.0,
+   "y": 169,
+   "w": 98,
+   "h": 40,
+   "level": "floor",
+   "holes": [
+    [
+     218.0,
+     173
+    ],
+    [
+     308.0,
+     173
+    ],
+    [
+     218.0,
+     205
+    ],
+    [
+     308.0,
+     205
+    ]
+   ]
+  },
+  {
+   "name": "power and MIDI",
+   "design": "power and MIDI board",
+   "x": 316.0,
+   "y": 111,
+   "w": 98,
+   "h": 98,
+   "level": "floor",
+   "holes": [
+    [
+     320.0,
+     115
+    ],
+    [
+     410.0,
+     115
+    ],
+    [
+     320.0,
+     205
+    ],
+    [
+     410.0,
+     205
+    ]
+   ]
+  }
+ ],
+ "panel_items": [
+  {
+   "kind": "step",
+   "label": "1",
+   "x": 20.75,
+   "y": 23,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "kind": "step",
+   "label": "2",
+   "x": 46.25,
+   "y": 23,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "kind": "step",
+   "label": "3",
+   "x": 71.75,
+   "y": 23,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "kind": "step",
+   "label": "4",
+   "x": 97.25,
+   "y": 23,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "kind": "step",
+   "label": "5",
+   "x": 122.75,
+   "y": 23,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "kind": "step",
+   "label": "6",
+   "x": 148.25,
+   "y": 23,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "kind": "step",
+   "label": "7",
+   "x": 173.75,
+   "y": 23,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "kind": "step",
+   "label": "8",
+   "x": 199.25,
+   "y": 23,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "kind": "step",
+   "label": "9",
+   "x": 224.75,
+   "y": 23,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "kind": "step",
+   "label": "10",
+   "x": 250.25,
+   "y": 23,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "kind": "step",
+   "label": "11",
+   "x": 275.75,
+   "y": 23,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "kind": "step",
+   "label": "12",
+   "x": 301.25,
+   "y": 23,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "kind": "step",
+   "label": "13",
+   "x": 326.75,
+   "y": 23,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "kind": "step",
+   "label": "14",
+   "x": 352.25,
+   "y": 23,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "kind": "step",
+   "label": "15",
+   "x": 377.75,
+   "y": 23,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "kind": "step",
+   "label": "16",
+   "x": 403.25,
+   "y": 23,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "kind": "knob",
+   "label": "A coarse",
+   "x": 18.2,
+   "y": 183,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "A fine",
+   "x": 38.6,
+   "y": 183,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "A wave",
+   "x": 59.0,
+   "y": 183,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "A shape",
+   "x": 79.4,
+   "y": 183,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "A level",
+   "x": 99.8,
+   "y": 183,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "B coarse",
+   "x": 18.2,
+   "y": 145,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "B fine",
+   "x": 38.6,
+   "y": 145,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "B wave",
+   "x": 59.0,
+   "y": 145,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "B shape",
+   "x": 79.4,
+   "y": 145,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "B level",
+   "x": 99.8,
+   "y": 145,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "FM",
+   "x": 120.2,
+   "y": 183,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "Ring / sync",
+   "x": 140.6,
+   "y": 183,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "Noise / ext",
+   "x": 161.0,
+   "y": 183,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "Detune",
+   "x": 181.4,
+   "y": 183,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "Blend",
+   "x": 120.2,
+   "y": 145,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "Width",
+   "x": 140.6,
+   "y": 145,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "Feedback",
+   "x": 161.0,
+   "y": 145,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "FB tone",
+   "x": 181.4,
+   "y": 145,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "Delay time",
+   "x": 324.2,
+   "y": 183,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "Delay FB",
+   "x": 344.6,
+   "y": 183,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "Reverb",
+   "x": 365.0,
+   "y": 183,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "FX mix",
+   "x": 385.4,
+   "y": 183,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "Glide",
+   "x": 324.2,
+   "y": 145,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "Input gain",
+   "x": 344.6,
+   "y": 145,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "Volume",
+   "x": 365.0,
+   "y": 145,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "F1 cutoff",
+   "x": 18.2,
+   "y": 99,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "F1 reso",
+   "x": 38.6,
+   "y": 99,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "F1 env",
+   "x": 59.0,
+   "y": 99,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "F1 key",
+   "x": 79.4,
+   "y": 99,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "Drive",
+   "x": 99.8,
+   "y": 99,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "F2 cutoff",
+   "x": 18.2,
+   "y": 61,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "F2 reso",
+   "x": 38.6,
+   "y": 61,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "F2 env",
+   "x": 59.0,
+   "y": 61,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "F2 key",
+   "x": 79.4,
+   "y": 61,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "E1 A",
+   "x": 120.2,
+   "y": 99,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "E1 D",
+   "x": 140.6,
+   "y": 99,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "E1 S",
+   "x": 161.0,
+   "y": 99,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "E1 R",
+   "x": 181.4,
+   "y": 99,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "E2 A",
+   "x": 120.2,
+   "y": 61,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "E2 D",
+   "x": 140.6,
+   "y": 61,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "E2 S",
+   "x": 161.0,
+   "y": 61,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "E2 R",
+   "x": 181.4,
+   "y": 61,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "E3 A",
+   "x": 222.2,
+   "y": 99,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "E3 D",
+   "x": 242.6,
+   "y": 99,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "E3 S",
+   "x": 263.0,
+   "y": 99,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "E3 R",
+   "x": 283.4,
+   "y": 99,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "LFO1 rate",
+   "x": 222.2,
+   "y": 61,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "LFO1 depth",
+   "x": 242.6,
+   "y": 61,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "LFO2 rate",
+   "x": 263.0,
+   "y": 61,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "knob",
+   "label": "LFO2 depth",
+   "x": 283.4,
+   "y": 61,
+   "w": 14,
+   "h": null
+  },
+  {
+   "kind": "screen",
+   "label": "display",
+   "x": 263,
+   "y": 170.8,
+   "w": 58,
+   "h": 44
+  },
+  {
+   "kind": "encoder",
+   "label": "Enc 1",
+   "x": 225.0,
+   "y": 138.5,
+   "w": 11,
+   "h": null
+  },
+  {
+   "kind": "encoder",
+   "label": "Enc 2",
+   "x": 240.2,
+   "y": 138.5,
+   "w": 11,
+   "h": null
+  },
+  {
+   "kind": "encoder",
+   "label": "Enc 3",
+   "x": 255.4,
+   "y": 138.5,
+   "w": 11,
+   "h": null
+  },
+  {
+   "kind": "encoder",
+   "label": "Enc 4",
+   "x": 270.6,
+   "y": 138.5,
+   "w": 11,
+   "h": null
+  },
+  {
+   "kind": "encoder",
+   "label": "Enc 5",
+   "x": 285.8,
+   "y": 138.5,
+   "w": 11,
+   "h": null
+  },
+  {
+   "kind": "encoder",
+   "label": "Enc 6",
+   "x": 301.0,
+   "y": 138.5,
+   "w": 11,
+   "h": null
+  },
+  {
+   "kind": "function",
+   "label": "Track 1",
+   "x": 334.4,
+   "y": 107,
+   "w": 9,
+   "h": 9
+  },
+  {
+   "kind": "function",
+   "label": "Track 2",
+   "x": 354.8,
+   "y": 107,
+   "w": 9,
+   "h": 9
+  },
+  {
+   "kind": "function",
+   "label": "Track 3",
+   "x": 375.2,
+   "y": 107,
+   "w": 9,
+   "h": 9
+  },
+  {
+   "kind": "function",
+   "label": "Track 4",
+   "x": 395.6,
+   "y": 107,
+   "w": 9,
+   "h": 9
+  },
+  {
+   "kind": "function",
+   "label": "Osc A",
+   "x": 334.4,
+   "y": 89,
+   "w": 9,
+   "h": 9
+  },
+  {
+   "kind": "function",
+   "label": "Osc B",
+   "x": 354.8,
+   "y": 89,
+   "w": 9,
+   "h": 9
+  },
+  {
+   "kind": "function",
+   "label": "Filter mode",
+   "x": 375.2,
+   "y": 89,
+   "w": 9,
+   "h": 9
+  },
+  {
+   "kind": "function",
+   "label": "Routing",
+   "x": 395.6,
+   "y": 89,
+   "w": 9,
+   "h": 9
+  },
+  {
+   "kind": "function",
+   "label": "Arp",
+   "x": 334.4,
+   "y": 71,
+   "w": 9,
+   "h": 9
+  },
+  {
+   "kind": "function",
+   "label": "Preset",
+   "x": 354.8,
+   "y": 71,
+   "w": 9,
+   "h": 9
+  },
+  {
+   "kind": "function",
+   "label": "Menu",
+   "x": 375.2,
+   "y": 71,
+   "w": 9,
+   "h": 9
+  },
+  {
+   "kind": "function",
+   "label": "Page",
+   "x": 395.6,
+   "y": 71,
+   "w": 9,
+   "h": 9
+  },
+  {
+   "kind": "function",
+   "label": "Play",
+   "x": 334.4,
+   "y": 53,
+   "w": 9,
+   "h": 9
+  },
+  {
+   "kind": "function",
+   "label": "Stop",
+   "x": 354.8,
+   "y": 53,
+   "w": 9,
+   "h": 9
+  },
+  {
+   "kind": "function",
+   "label": "Record",
+   "x": 375.2,
+   "y": 53,
+   "w": 9,
+   "h": 9
+  },
+  {
+   "kind": "function",
+   "label": "Shift",
+   "x": 395.6,
+   "y": 53,
+   "w": 9,
+   "h": 9
+  }
+ ],
+ "sockets": [
+  {
+   "board": "audio",
+   "label": "In L",
+   "kind": "jack6",
+   "x": 27.53,
+   "w": 11.4,
+   "h": null,
+   "up": 6.5,
+   "face_past_board": 2.0,
+   "sink": null
+  },
+  {
+   "board": "audio",
+   "label": "In R",
+   "kind": "jack6",
+   "x": 43.86,
+   "w": 11.4,
+   "h": null,
+   "up": 6.5,
+   "face_past_board": 2.0,
+   "sink": null
+  },
+  {
+   "board": "audio",
+   "label": "Phones",
+   "kind": "jack6",
+   "x": 60.2,
+   "w": 11.4,
+   "h": null,
+   "up": 6.5,
+   "face_past_board": 2.0,
+   "sink": null
+  },
+  {
+   "board": "audio",
+   "label": "Out L",
+   "kind": "jack6",
+   "x": 76.53,
+   "w": 11.4,
+   "h": null,
+   "up": 6.5,
+   "face_past_board": 2.0,
+   "sink": null
+  },
+  {
+   "board": "audio",
+   "label": "Out R",
+   "kind": "jack6",
+   "x": 92.87,
+   "w": 11.4,
+   "h": null,
+   "up": 6.5,
+   "face_past_board": 2.0,
+   "sink": null
+  },
+  {
+   "board": "digital",
+   "label": "USB computer",
+   "kind": "usb_c",
+   "x": 135.0,
+   "w": 13,
+   "h": 7.5,
+   "up": 1.7,
+   "face_past_board": 0.6,
+   "sink": null
+  },
+  {
+   "board": "digital",
+   "label": "USB host",
+   "kind": "usb_a",
+   "x": 158.5,
+   "w": 17,
+   "h": 9,
+   "up": 3.6,
+   "face_past_board": 0.6,
+   "sink": null
+  },
+  {
+   "board": "digital",
+   "label": "microSD",
+   "kind": "sd",
+   "x": 184.5,
+   "w": 18,
+   "h": 12,
+   "up": 5.0,
+   "face_past_board": -0.55,
+   "sink": null
+  },
+  {
+   "board": "sockets",
+   "label": "Sustain",
+   "kind": "jack6",
+   "x": 231.2,
+   "w": 11.4,
+   "h": null,
+   "up": 6.5,
+   "face_past_board": 2.0,
+   "sink": null
+  },
+  {
+   "board": "sockets",
+   "label": "Expression",
+   "kind": "jack6",
+   "x": 247.6,
+   "w": 11.4,
+   "h": null,
+   "up": 6.5,
+   "face_past_board": 2.0,
+   "sink": null
+  },
+  {
+   "board": "sockets",
+   "label": "Clock in",
+   "kind": "jack3",
+   "x": 260.7,
+   "w": 6.5,
+   "h": null,
+   "up": 2.5,
+   "face_past_board": 2.9,
+   "sink": [
+    12,
+    2
+   ]
+  },
+  {
+   "board": "sockets",
+   "label": "Clock out",
+   "kind": "jack3",
+   "x": 273.2,
+   "w": 6.5,
+   "h": null,
+   "up": 2.5,
+   "face_past_board": 2.9,
+   "sink": [
+    12,
+    2
+   ]
+  },
+  {
+   "board": "sockets",
+   "label": "CV",
+   "kind": "jack3",
+   "x": 285.7,
+   "w": 6.5,
+   "h": null,
+   "up": 2.5,
+   "face_past_board": 2.9,
+   "sink": [
+    12,
+    2
+   ]
+  },
+  {
+   "board": "sockets",
+   "label": "Gate",
+   "kind": "jack3",
+   "x": 298.2,
+   "w": 6.5,
+   "h": null,
+   "up": 2.5,
+   "face_past_board": 2.9,
+   "sink": [
+    12,
+    2
+   ]
+  },
+  {
+   "board": "power and MIDI",
+   "label": "MIDI in",
+   "kind": "midi",
+   "x": 335.9,
+   "w": 18.5,
+   "h": null,
+   "up": 10.0,
+   "face_past_board": 1.0,
+   "sink": null
+  },
+  {
+   "board": "power and MIDI",
+   "label": "MIDI out",
+   "kind": "midi",
+   "x": 358.3,
+   "w": 18.5,
+   "h": null,
+   "up": 10.0,
+   "face_past_board": 1.0,
+   "sink": null
+  },
+  {
+   "board": "power and MIDI",
+   "label": "MIDI thru",
+   "kind": "midi",
+   "x": 380.7,
+   "w": 18.5,
+   "h": null,
+   "up": 10.0,
+   "face_past_board": 1.0,
+   "sink": null
+  },
+  {
+   "board": "power and MIDI",
+   "label": "15 V DC",
+   "kind": "dc",
+   "x": 398.6,
+   "w": 9.6,
+   "h": 11.6,
+   "up": 5.5,
+   "face_past_board": 4.5,
+   "sink": null
+  }
+ ],
+ "estimates": [
+  "jack, MIDI and DC openings follow the makers' drawings; USB, card and ribbon plug sizes are typical values",
+  "only the voice card is a finished board; the other outlines are reservations"
+ ]
+}

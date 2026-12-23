@@ -1,0 +1,8 @@
+Comment,Designator,Footprint,LCSC Part #,Manufacturer Part,Description,Qty
+TO AUDIO,J2,IDC-Header_2x05_P2.54mm_Vertical,C2977596,"2x5 2.54 mm shrouded IDC box header, straight",Through-hole,1
+TO SOCKETS,J3,IDC-Header_2x05_P2.54mm_Vertical,C2977596,"2x5 2.54 mm shrouded IDC box header, straight",Through-hole,1
+TO DIGITAL,J4,IDC-Header_2x07_P2.54mm_Vertical,C2977595,"2x7 2.54 mm shrouded IDC box header, straight",Through-hole,1
+15 V DC,J1,PJ-102AH,C3096093,PJ-102AH,15 V DC,1
+MIDI in,J5,DIN5_SDS-50J,C6216157,SDS-50J,MIDI in,1
+MIDI out,J6,DIN5_SDS-50J,C6216157,SDS-50J,MIDI out,1
+MIDI thru,J7,DIN5_SDS-50J,C6216157,SDS-50J,MIDI thru,1

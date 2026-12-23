@@ -1,0 +1,9 @@
+Comment,Designator,Footprint,LCSC Part #,Manufacturer Part,Description,Qty
+FROM POWER,J1,IDC-Header_2x05_P2.54mm_Vertical,C2977596,"2x5 2.54 mm shrouded IDC box header, straight",Through-hole,1
+FROM DIGITAL,J2,IDC-Header_2x07_P2.54mm_Vertical,C2977595,"2x7 2.54 mm shrouded IDC box header, straight",Through-hole,1
+Sustain,J3,NRJ4HF,,NRJ4HF,Sustain,1
+Expression,J4,NRJ6HF,,NRJ6HF,Expression,1
+Clock in,J5,SJ1-3523N,,SJ1-3523N,Clock in,1
+Clock out,J6,SJ1-3523N,,SJ1-3523N,Clock out,1
+Gate,J8,SJ1-3523N,,SJ1-3523N,Gate,1
+CV,J7,SJ1-3523N,,SJ1-3523N,CV,1

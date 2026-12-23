@@ -1,0 +1,13 @@
+# scratch files the tools rebuild; some of them hold paths from the computer they ran on
+__pycache__/
+*.kicad_prl
+*-backups/
+fp-info-cache
+~*.lck
+hardware/*/gen/board.dsn
+hardware/*/gen/board.ses
+hardware/*/gen/netlist.net
+hardware/*/gen/freerouting*.log
+hardware/*/gen/positions-raw.csv
+hardware/*/gen/placement_*.txt
+*.class
